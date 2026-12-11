@@ -1,53 +1,62 @@
-// ==============================
-// YELLOW FLAG — AUDIO SYSTEM
-// ==============================
+// ==================================
+// BLACK LAGOON - SYSTEME AUDIO
+// ==================================
+
+const sounds = {
+    music: new Audio("assets/audio/bar-music.mp3"),
+    ambience: new Audio("assets/audio/bar-ambience.mp3"),
+    glass: new Audio("assets/audio/glass.mp3"),
+    rain: new Audio("assets/audio/rain.mp3"),
+    engine: new Audio("assets/audio/engine.mp3"),
+    waves: new Audio("assets/audio/waves.mp3")
+};
 
 let audioEnabled = false;
 
-const barSounds = {
-    music: new Audio("assets/audio/bar-music.mp3"),
-    glass: new Audio("assets/audio/glass.mp3"),
-    ambience: new Audio("assets/audio/bar-ambience.mp3")
-};
+// Préparation des sons
+sounds.music.loop = true;
+sounds.music.volume = 0.35;
 
-barSounds.music.loop = true;
-barSounds.music.volume = 0.25;
+sounds.ambience.loop = true;
+sounds.ambience.volume = 0.25;
 
-barSounds.ambience.loop = true;
-barSounds.ambience.volume = 0.15;
+sounds.rain.loop = true;
+sounds.rain.volume = 0.2;
 
-barSounds.glass.volume = 0.5;
+sounds.engine.volume = 0.4;
+sounds.waves.loop = true;
+sounds.waves.volume = 0.3;
+sounds.glass.volume = 0.5;
 
-// Activer ou couper le son
+// Activer / couper le son
 function toggleAudio() {
     audioEnabled = !audioEnabled;
 
-    if (audioEnabled) {
-        barSounds.music.play().catch(() => {});
-        barSounds.ambience.play().catch(() => {});
-    } else {
-        Object.values(barSounds).forEach(sound => {
-            sound.pause();
-        });
-    }
-
     const button = document.getElementById("audio-button");
 
-    if (button) {
-        button.textContent = audioEnabled
-            ? "🔊 SON ACTIVÉ"
-            : "🔇 SON COUPÉ";
+    if (audioEnabled) {
+        sounds.music.play().catch(() => {});
+        sounds.ambience.play().catch(() => {});
+
+        if (button) button.textContent = "🔊 SON ACTIVÉ";
+    } else {
+        Object.values(sounds).forEach(sound => {
+            sound.pause();
+        });
+
+        if (button) button.textContent = "🔇 SON COUPÉ";
     }
 }
 
-// Bruit du verre
-function playGlassSound() {
-    if (!audioEnabled) return;
+// Jouer un effet sonore
+function playSound(name) {
+    if (!audioEnabled || !sounds[name]) return;
 
-    barSounds.glass.currentTime = 0;
-    barSounds.glass.play().catch(() => {});
+    sounds[name].currentTime = 0;
+    sounds[name].play().catch(() => {});
 }
 
 // Rendre les fonctions accessibles
 window.toggleAudio = toggleAudio;
-window.playGlassSound = playGlassSound;
+window.playSound = playSound;
+
