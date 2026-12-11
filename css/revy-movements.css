@@ -52,7 +52,7 @@
 
 @keyframes revyAppear {
     from {
-        opacity: 0;
+        opacity: 1;
         transform: translateX(40px);
     }
     to {
