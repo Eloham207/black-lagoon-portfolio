@@ -7,16 +7,11 @@ const animations = {
   ],
 
   drinking: [
-    "assets/revy-drink-1.png",
-    "assets/revy-drink-2.png",
-    "assets/revy-drink-3.png",
-    "assets/revy-drink-4.png"
+    "assets/revy-idle-1.png",
   ],
 
   talking: [
-    "assets/revy-talk-1.png",
-    "assets/revy-talk-2.png",
-    "assets/revy-talk-3.png"
+    "assets/revy-idle-1.png",
   ]
 };
 
