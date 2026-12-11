@@ -1,6 +1,4 @@
-// ==================================
 // BLACK LAGOON - SYSTEME AUDIO
-// ==================================
 
 const sounds = {
     music: new Audio("assets/audio/bar-music.mp3"),
@@ -13,7 +11,6 @@ const sounds = {
 
 let audioEnabled = false;
 
-// Préparation des sons
 sounds.music.loop = true;
 sounds.music.volume = 0.35;
 
@@ -28,7 +25,7 @@ sounds.waves.loop = true;
 sounds.waves.volume = 0.3;
 sounds.glass.volume = 0.5;
 
-// Activer / couper le son
+// Activer ou couper les sons
 function toggleAudio() {
     audioEnabled = !audioEnabled;
 
@@ -40,9 +37,7 @@ function toggleAudio() {
 
         if (button) button.textContent = "🔊 SON ACTIVÉ";
     } else {
-        Object.values(sounds).forEach(sound => {
-            sound.pause();
-        });
+        Object.values(sounds).forEach(sound => sound.pause());
 
         if (button) button.textContent = "🔇 SON COUPÉ";
     }
@@ -56,7 +51,17 @@ function playSound(name) {
     sounds[name].play().catch(() => {});
 }
 
-// Rendre les fonctions accessibles
+// Ouvrir la recherche du morceau de Travis Scott
+function openTravisScott() {
+    window.open(
+        "https://open.spotify.com/search/Travis%20Scott%20Burn%20This%20Shit%20Down",
+        "_blank"
+    );
+}
+
 window.toggleAudio = toggleAudio;
 window.playSound = playSound;
+window.openTravisScott = openTravisScott;
+
+
 
