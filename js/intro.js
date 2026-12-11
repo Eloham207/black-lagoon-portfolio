@@ -3,13 +3,14 @@
 function startIntro() {
     const intro = document.getElementById("intro-screen");
 
-    if (intro) {
-        intro.classList.add("active");
+    if (!intro) return;
 
-        setTimeout(() => {
-            intro.classList.remove("active");
-        }, 4000);
-    }
+    intro.classList.add("active");
+
+    setTimeout(() => {
+        intro.classList.remove("active");
+        goToBar();
+    }, 4000);
 }
 
 window.startIntro = startIntro;
