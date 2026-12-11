@@ -1,0 +1,102 @@
+/* ==============================
+   CAMERA CINEMATIQUE
+   BLACK LAGOON PORTFOLIO
+============================== */
+
+/* Zoom lent de la caméra */
+.camera-zoom {
+    animation: cameraZoom 8s ease-in-out infinite alternate;
+    transform-origin: center center;
+}
+
+/* Déplacement horizontal */
+.camera-pan {
+    animation: cameraPan 12s ease-in-out infinite alternate;
+}
+
+/* Zoom avant */
+@keyframes cameraZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+/* Mouvement de caméra */
+@keyframes cameraPan {
+    from {
+        transform: translateX(-15px);
+    }
+    to {
+        transform: translateX(15px);
+    }
+}
+
+/* Transition entre les scènes */
+.scene-transition {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.scene-transition.scene-enter {
+    opacity: 1;
+}
+
+/* Effet cinématique à l'arrivée */
+.scene-enter {
+    animation: sceneArrival 1.5s ease forwards;
+}
+
+@keyframes sceneArrival {
+    from {
+        opacity: 0;
+        transform: scale(1.08);
+        filter: brightness(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Bandes noires de cinéma */
+.cinema-bars::before,
+.cinema-bars::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: black;
+    z-index: 1000;
+    pointer-events: none;
+    animation: cinemaOpen 1.5s ease forwards;
+}
+
+.cinema-bars::before {
+    top: 0;
+}
+
+.cinema-bars::after {
+    bottom: 0;
+}
+
+@keyframes cinemaOpen {
+    from {
+        height: 9vh;
+    }
+    to {
+        height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .camera-zoom,
+    .camera-pan,
+    .scene-enter {
+        animation: none;
+    }
+}
