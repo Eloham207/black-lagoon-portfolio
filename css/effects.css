@@ -112,4 +112,22 @@
         animation: none;
     }
 }
+/* Animation du bouton CLICK TO GO */
+
+#start-button {
+    animation: lagoon-pulse 2s infinite;
+}
+
+@keyframes lagoon-pulse {
+    0%, 100% {
+        box-shadow: 0 0 10px #8b0000;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px red;
+        transform: scale(1.05);
+    }
+}
+
 
