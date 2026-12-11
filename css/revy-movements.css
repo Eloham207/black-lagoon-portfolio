@@ -1,0 +1,70 @@
+/* ==================================
+   REVY - ANIMATIONS DU PERSONNAGE
+================================== */
+
+/* Respiration naturelle */
+#revy {
+    transform-origin: center bottom;
+    animation: revyBreathing 3s ease-in-out infinite;
+    transition: filter 0.3s ease;
+}
+
+@keyframes revyBreathing {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-4px) scale(1.01);
+    }
+}
+
+/* Clignement des yeux */
+#revy.revy-blink {
+    filter: brightness(0.75);
+}
+
+/* Mouvement de la tête */
+#revy.revy-head-move {
+    animation: revyHeadMove 0.9s ease-in-out;
+}
+
+@keyframes revyHeadMove {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    35% {
+        transform: rotate(-2deg);
+    }
+    70% {
+        transform: rotate(2deg);
+    }
+}
+
+/* Expression sérieuse */
+#revy.revy-serious {
+    filter: contrast(1.15) brightness(0.9);
+}
+
+/* Apparition du personnage */
+.revy-appearance {
+    animation: revyAppear 1.8s ease-out forwards;
+}
+
+@keyframes revyAppear {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    #revy,
+    #revy.revy-head-move {
+        animation: none;
+    }
+}
