@@ -1,0 +1,48 @@
+/* ==================================
+   BLACK LAGOON - DIALOGUES
+================================== */
+
+.dialogue-box {
+    position: absolute;
+    bottom: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(85%, 700px);
+    padding: 22px;
+    background: rgba(5, 5, 5, 0.88);
+    border: 1px solid #c99b52;
+    color: #f5e6c8;
+    font-family: Georgia, serif;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(201, 155, 82, 0.25);
+}
+
+#dialogue-text {
+    font-size: 19px;
+    transition: opacity 0.4s ease;
+}
+
+.dialogue-box button {
+    margin-top: 15px;
+    padding: 9px 22px;
+    background: transparent;
+    border: 1px solid #c99b52;
+    color: #e8c77a;
+    cursor: pointer;
+}
+
+.dialogue-box button:hover {
+    background: #c99b52;
+    color: #111;
+}
+
+@media (max-width: 600px) {
+    .dialogue-box {
+        bottom: 20%;
+        padding: 14px;
+    }
+
+    #dialogue-text {
+        font-size: 15px;
+    }
+}
