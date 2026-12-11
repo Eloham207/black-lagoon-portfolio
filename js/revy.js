@@ -4,7 +4,6 @@ const dialogue = document.querySelector("#revy-dialogue");
 const animations = {
   idle: [
     "assets/revy-idle-1.png",
-    "assets/revy-idle-2.png"
   ],
 
   drinking: [
