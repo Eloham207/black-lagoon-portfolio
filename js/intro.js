@@ -1,4 +1,4 @@
-// INTRO CINEMATIQUE
+// INTRO BLACK LAGOON
 
 function startIntro() {
     const intro = document.getElementById("intro-screen");
