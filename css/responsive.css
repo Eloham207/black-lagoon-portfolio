@@ -1,0 +1,54 @@
+/* ADAPTATION AUX TÉLÉPHONES */
+
+@media (max-width: 768px) {
+
+  .bar-scene {
+    height: 100svh;
+    min-height: 550px;
+    background-position: center;
+  }
+
+  .revy-container {
+    height: 65%;
+    left: 50%;
+  }
+
+  #revy {
+    max-width: 100%;
+  }
+
+  .bar-dialogue {
+    left: 12px;
+    right: 12px;
+    bottom: 15px;
+    max-width: none;
+    padding: 14px;
+  }
+
+  .bar-dialogue button {
+    margin-top: 8px;
+    padding: 10px 12px;
+  }
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 400px) {
+
+  .revy-container {
+    height: 58%;
+  }
+
+  .bar-dialogue h1 {
+    font-size: 21px;
+  }
+
+  .bar-dialogue p {
+    font-size: 14px;
+  }
+
+  .bar-dialogue button {
+    font-size: 12px;
+  }
+}
+
