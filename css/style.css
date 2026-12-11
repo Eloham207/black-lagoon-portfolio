@@ -1,0 +1,39 @@
+/* RÉGLAGES GÉNÉRAUX */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #f5e6d0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-size: 15px;
+  color: #f5e6d0;
+  background: #25170e;
+  border: 1px solid #d5a45e;
+  padding: 12px 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #d5a45e;
+  color: #080808;
+  transform: scale(1.05);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
