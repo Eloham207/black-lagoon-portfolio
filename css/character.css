@@ -1,0 +1,77 @@
+/* =================================
+   BLACK LAGOON — REVY ANIMATIONS
+================================= */
+
+/* Position et mouvement général */
+#revy {
+    transform-origin: center bottom;
+    animation: revyBreathing 3s ease-in-out infinite;
+    transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* Respiration */
+@keyframes revyBreathing {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-4px) scale(1.008);
+    }
+}
+
+/* Quand Revy parle */
+#revy.talking {
+    animation: revyTalking 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes revyTalking {
+    from {
+        transform: translateY(0) rotate(-0.5deg);
+    }
+    to {
+        transform: translateY(-2px) rotate(0.5deg);
+    }
+}
+
+/* Quand Revy boit */
+#revy.drinking {
+    animation: revyDrinking 1.5s ease-in-out;
+}
+
+@keyframes revyDrinking {
+    0% {
+        transform: rotate(0);
+    }
+    50% {
+        transform: rotate(-5deg) translateY(-5px);
+    }
+    100% {
+        transform: rotate(0);
+    }
+}
+
+/* Expressions */
+#revy[data-mood="happy"] {
+    filter: brightness(1.12);
+}
+
+#revy[data-mood="angry"] {
+    filter: contrast(1.15) brightness(0.95);
+    transform: translateX(2px);
+}
+
+#revy[data-mood="serious"] {
+    filter: saturate(0.8);
+}
+
+/* Apparition cinématique */
+#revy {
+    animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #revy {
+        animation: none !important;
+        transition: none;
+    }
+}
