@@ -37,3 +37,22 @@ img {
   display: block;
   max-width: 100%;
 }
+#start-button {
+    background: linear-gradient(135deg, #8b0000, #180000);
+    color: white;
+    border: 2px solid #b52b2b;
+    padding: 16px 35px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #8b0000;
+}
+
+#start-button:hover {
+    background: #c00000;
+    box-shadow: 0 0 30px red;
+    transform: scale(1.08);
+}
+
