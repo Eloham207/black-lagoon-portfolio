@@ -1,0 +1,115 @@
+/* ==============================
+   YELLOW FLAG — EFFETS VISUELS
+================================ */
+
+/* Lumières du bar */
+.bar-scene {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Halo lumineux */
+.bar-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255, 170, 70, 0.18),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 30%,
+            rgba(255, 30, 30, 0.12),
+            transparent 40%
+        );
+    animation: barLights 6s ease-in-out infinite alternate;
+}
+
+/* Reflets au sol */
+.bar-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 190, 100, 0.08) 50%,
+        transparent 65%
+    );
+    background-size: 220% 100%;
+    animation: lightSweep 9s linear infinite;
+}
+
+/* Animation des néons */
+@keyframes barLights {
+    from {
+        opacity: 0.45;
+        filter: brightness(0.8);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.3);
+    }
+}
+
+/* Balayage lumineux */
+@keyframes lightSweep {
+    from {
+        background-position: 120% 0;
+    }
+    to {
+        background-position: -120% 0;
+    }
+}
+
+/* Ambiance cinématique */
+.bar-scene {
+    animation: cinematicZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicZoom {
+    from {
+        background-size: 100% 100%;
+    }
+    to {
+        background-size: 108% 108%;
+    }
+}
+
+/* Dialogue au premier plan */
+.dialogue,
+#dialogue {
+    position: relative;
+    z-index: 5;
+    animation: dialogueAppear 0.8s ease-out;
+}
+
+@keyframes dialogueAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .bar-scene,
+    .bar-scene::before,
+    .bar-scene::after,
+    .dialogue,
+    #dialogue {
+        animation: none;
+    }
+}
+
