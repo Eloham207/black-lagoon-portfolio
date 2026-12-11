@@ -1,0 +1,18 @@
+#audio-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 12px 20px;
+    background: rgba(10, 10, 10, 0.9);
+    color: #e8c77a;
+    border: 1px solid #e8c77a;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#audio-button:hover {
+    background: #e8c77a;
+    color: #111;
+    transform: scale(1.08);
